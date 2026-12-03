@@ -10,7 +10,8 @@ $$('[data-logo]').forEach(a=>{a.innerHTML='<img class="logo-img" width="48" heig
  const im=$('img',a);let n=0;im.addEventListener('error',()=>{if(n<LOGO_SRC.length-1)im.src=LOGO_SRC[++n];else if(im.src!==LOGO_FALLBACK)im.src=LOGO_FALLBACK});im.src=LOGO_SRC[0]});
 const roleName=s=>E.GROUPS[E.ROLE_GROUP[s.role]]+(s.role==='sales'?' · Sales':s.role==='dispatch'?' · Dispatch':'');
 const bottle=(c,h=120)=>{const id='g'+c.slice(1);return `<svg viewBox="0 0 80 120" width="${h*.67}" height="${h}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="${c}" stop-opacity=".75"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".8"/></linearGradient></defs><rect x="31" y="4" width="18" height="16" rx="3" fill="#1E293B"/><rect x="35" y="20" width="10" height="8" fill="#cbd5e1"/><rect x="12" y="28" width="56" height="86" rx="12" fill="url(#${id})"/><rect x="24" y="52" width="32" height="34" rx="3" fill="#fff" opacity=".93"/><text x="40" y="75" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="${c}">E</text></svg>`};
-const art=(p,h=120)=>{if(!p.img)return bottle(p.color,h);const z=h<80?h:Math.round(h*1.2);return `<img class="pimg" src="${p.img}" alt="${esc(p.name)}" width="${z}" height="${z}">`};
+const PREVIEW={};
+const art=(p,h=120)=>{if(!p.img)return bottle(p.color,h);const z=h<80?h:Math.round(h*1.2);return `<img class="pimg" src="${esc(PREVIEW[p.img]||p.img)}" alt="${esc(p.name)}" width="${z}" height="${z}">`};
 const shrink=(file,max=640)=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)});
 const dlg=$('#dlg'),modal=h=>{$('#dlgBody').innerHTML=h;if(!dlg.open)dlg.showModal()};
 $('#dlgX').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
@@ -204,7 +205,7 @@ function dash(){
    <h3 style="margin-top:24px">Your top sellers</h3>${tp.length?`<div class="tw"><table class="t"><tr><th>Product</th><th>Units sold</th></tr>${tp.map(x=>`<tr><td>${esc(x[0])}</td><td>${x[1]}</td></tr>`).join('')}</table></div>`:'<p class="mute">Sales will show here once your orders are paid.</p>'}
    <p class="mute small">Your sales code: <b>${esc(s.code||'None')}</b>. Orders from customers who use it at checkout are credited to you.</p>`},
   dispatch(){const l=S.orders.filter(o=>o.payStatus==='Paid'&&o.status!=='Delivered');return l.length?ordTable(l,'dispatch'):'<p class="mute">No paid orders are waiting for delivery.</p>'},
-  inventory(){const low=S.products.filter(p=>p.stock<=p.low);return `${low.length?`<div class="alert">Low stock alert: ${low.map(p=>esc(p.name)+' ('+p.stock+')').join(', ')}</div>`:''}<div class="tw"><table class="t"><tr><th>Image</th><th>Product</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Status</th><th></th></tr>${S.products.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:8px"><span class="thumb">${art(p,44)}</span><div><label class="btn ghost sm" style="cursor:pointer">${p.img?'Change':'Upload'}<input type="file" accept="image/*" data-img="${p.id}" hidden></label>${p.img?` <button class="btn ghost sm" data-act="imgx" data-id="${p.id}">Remove</button>`:''}</div></div></td><td>${esc(p.name)} ${p.size}</td><td>${esc(p.batch)}</td><td>${esc(p.expiry)}</td><td><input type="number" min="0" data-stk="${p.id}" value="${p.stock}"></td><td><span class="badge ${p.stock<=0?'bad':p.stock<=p.low?'warn':''}">${E.stockState(p)}</span></td><td><button class="btn sm" data-act="stock" data-id="${p.id}">Save</button></td></tr>`).join('')}</table></div><h3 style="margin-top:24px">Log a production batch</h3><form data-form="batch" class="card"><div class="two"><div><label class="f">Fragrance<select name="id">${opts()}</select></label><label class="f">Batch number<input name="batch" required></label></div><div><label class="f">Expiry (month)<input name="exp" type="month" required></label><label class="f">Units produced<input name="qty" type="number" min="1" required></label></div></div><button class="btn">Log batch</button></form>${S.batches.length?`<div class="tw"><table class="t"><tr><th>Date</th><th>Product</th><th>Batch</th><th>Expiry</th><th>Units</th></tr>${S.batches.map(b=>`<tr><td>${dt(b.t)}</td><td>${esc(b.name)}</td><td>${esc(b.batch)}</td><td>${esc(b.exp)}</td><td>${b.qty}</td></tr>`).join('')}</table></div>`:''}`},
+  inventory(){const low=S.products.filter(p=>p.stock<=p.low);return `${low.length?`<div class="alert">Low stock alert: ${low.map(p=>esc(p.name)+' ('+p.stock+')').join(', ')}</div>`:''}<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">Product catalogue</h3><button class="btn" data-act="padd">Add new product</button></div><p class="mute small">Photos and product details are published to GitHub and appear on the live site after the next deploy (about a minute).</p><div class="tw"><table class="t"><tr><th>Image</th><th>Product</th><th>Batch</th><th>Expiry</th><th>Stock</th><th>Status</th><th></th></tr>${S.products.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:8px"><span class="thumb">${art(p,44)}</span><button class="btn ghost sm" style="white-space:nowrap" data-act="pedit" data-id="${p.id}">${p.img?'Edit':'Add photo'}</button></div></td><td>${esc(p.name)} ${p.size}</td><td>${esc(p.batch)}</td><td>${esc(p.expiry)}</td><td><input type="number" min="0" data-stk="${p.id}" value="${p.stock}"></td><td><span class="badge ${p.stock<=0?'bad':p.stock<=p.low?'warn':''}">${E.stockState(p)}</span></td><td><button class="btn sm" data-act="stock" data-id="${p.id}">Save</button></td></tr>`).join('')}</table></div><h3 style="margin-top:24px">Log a production batch</h3><form data-form="batch" class="card"><div class="two"><div><label class="f">Fragrance<select name="id">${opts()}</select></label><label class="f">Batch number<input name="batch" required></label></div><div><label class="f">Expiry (month)<input name="exp" type="month" required></label><label class="f">Units produced<input name="qty" type="number" min="1" required></label></div></div><button class="btn">Log batch</button></form>${S.batches.length?`<div class="tw"><table class="t"><tr><th>Date</th><th>Product</th><th>Batch</th><th>Expiry</th><th>Units</th></tr>${S.batches.map(b=>`<tr><td>${dt(b.t)}</td><td>${esc(b.name)}</td><td>${esc(b.batch)}</td><td>${esc(b.exp)}</td><td>${b.qty}</td></tr>`).join('')}</table></div>`:''}`},
   pricing(){return `<h3>Retail prices</h3><div class="tw"><table class="t">${S.products.map(p=>`<tr><td>${esc(p.name)} ${p.size}</td><td><input type="number" min="0" data-prc="${p.id}" value="${p.price}"></td><td><button class="btn sm" data-act="price" data-id="${p.id}">Save</button></td></tr>`).join('')}</table></div><h3 style="margin-top:24px">Promo and referral codes</h3><p class="mute small">Discount policy: standard quantity discounts are 5% (6+ of an item) and 15% (24+), and 15% is the maximum. A promo or referral code is the only way to go higher, so only the Super Admin can create one.</p><div class="tw"><table class="t"><tr><th>Code</th><th>Discount</th><th>Staff credited</th><th>Authorized by</th></tr>${S.promos.map(p=>`<tr><td>${esc(p.code)}</td><td>${p.pct}%</td><td>${esc((S.staff.find(s=>s.id===p.staff)||{}).name||'-')}</td><td>${esc(p.by||'Super Admin')}</td></tr>`).join('')}</table></div><form data-form="promo" class="row" style="margin-top:10px"><input name="code" placeholder="CODE" required style="width:160px"><input name="pct" type="number" min="1" max="50" placeholder="% off" required style="width:110px"><button class="btn sm">Add code</button></form><h3 style="margin-top:24px">Paystack configuration</h3><form data-form="split" class="card"><label class="f">Paystack public key<input name="pk" value="${esc(CFG.paystackKey)}"></label><label class="f">Distributor subaccount_code (settlement split)<input name="split" value="${esc(CFG.distributorSubaccount)}"></label><p class="mute small">Staff subaccount codes are set per person under Staff accounts. Never put your secret key here; use the Netlify environment variable.</p><button class="btn">Save configuration</button></form>`},
   staff(){const me=st();return `<div class="tw"><table class="t"><tr><th>Name</th><th>Role</th><th>Sales code</th><th>Paystack subaccount</th><th>Status</th><th></th></tr>${S.staff.map(s=>`<tr><td>${esc(s.name)}</td><td>${ROLES[s.role]}</td><td>${esc(s.code||'-')}</td><td>${esc(s.sub||'-')}</td><td><span class="badge ${s.active?'':'bad'}">${s.active?'Active':'Suspended'}</span></td><td>${s.id===me.id?'':`<button class="btn ghost sm" data-act="toggle" data-id="${s.id}">${s.active?'Suspend':'Reactivate'}</button>`}</td></tr>`).join('')}</table></div><h3 style="margin-top:24px">Add staff subaccount</h3><form data-form="staffAdd" class="card"><div class="two"><div><label class="f">Name<input name="name" required></label><label class="f">Account type<select name="role"><optgroup label="Staff"><option value="sales">Staff · Sales and POS</option><option value="dispatch">Staff · Dispatch and Logistics</option></optgroup><optgroup label="Procurement"><option value="inventory">Procurement</option></optgroup><optgroup label="Full access"><option value="admin">Super Admin</option></optgroup></select></label></div><div><label class="f">4-digit PIN<input name="pin" pattern="[0-9]{4}" required></label><label class="f">Sales code (sales reps)<input name="code"></label><label class="f">Paystack subaccount_code (optional)<input name="sub"></label></div></div><button class="btn">Create subaccount</button></form>`},
   audit(){return `<div class="tw"><table class="t"><tr><th>Time</th><th>By</th><th>Action</th><th>Detail</th></tr>${S.audit.map(a=>`<tr><td>${new Date(a.t).toLocaleString('en-NG')}</td><td>${esc(a.by)}</td><td>${esc(a.action)}</td><td>${esc(a.detail)}</td></tr>`).join('')}</table></div>`},
@@ -228,8 +229,9 @@ function dash(){
    case'acct':if(o){modal('<h3>Pay by bank transfer</h3><div data-acctbox></div>');showAcct(o,$('[data-acctbox]',dlg))}break;
    case'chk':{const box=t.closest('[data-acctbox]');if(!o.account||!o.account.live){toast('This transfer is confirmed manually by the admin');break}
     fetch('/api/paystack-verify?ref='+encodeURIComponent(o.account.ref)).then(r=>r.json()).then(j=>{if(j.paid&&j.amount>=o.total){E.markPaid(o.id,o.account.ref);toast('Payment received');showAcct(o,box)}else toast('Payment not received yet. Try again shortly.')}).catch(()=>toast('Could not check payment. Try again.'));break}
-   case'imgx':if(allow('admin','inventory')){const p=E.prod(d.id);delete p.img;E.log('Product image removed',p.name);E.save();render()}break;
    case'posDel':{if(!POS.sel.length){toast('Tick the items you want to delete');break}POS.lines=POS.lines.filter(l=>!POS.sel.includes(l.id));POS.sel=[];posDraw();toast('Selected items deleted');break}
+   case'padd':if(allow('admin','inventory'))modal(pform());break;
+   case'pedit':if(allow('admin','inventory'))modal(pform(E.prod(d.id)));break;
    case'confirm':if(allow('admin')){E.markPaid(o.id,'TRANSFER');render()}break;
    case'save':if(allow('dispatch')){const g=a=>$(`[data-${a}="${o.id}"]`);E.setStatus(o.id,g('st').value,{rider:g('rd').value.trim(),waybill:g('wb').value.trim()});toast('Order updated');render()}break;
    case'stock':if(allow('admin','inventory')){const p=E.prod(d.id),n=Math.max(0,+$(`[data-stk="${d.id}"]`).value||0);E.log('Stock changed',p.name+': '+p.stock+' → '+n);p.stock=n;E.save();render()}break;
@@ -244,9 +246,7 @@ function dash(){
   if(t.name==='zone'&&t.closest('[data-form=pos]')){POS.zone=t.value;posDraw()}
   if(t.name==='biz'&&t.closest('[data-form=pos]')){POS.biz=t.checked;posDraw()}
   if(t.id==='posP'){POS.pid=t.value;posDraw()}
-  if(t.dataset.psel){const id=t.dataset.psel;POS.sel=id==='all'?(t.checked?POS.lines.map(l=>l.id):[]):t.checked?[...new Set([...POS.sel,id])]:POS.sel.filter(x=>x!==id);posDraw()}
-  if(t.dataset.img&&t.files[0]&&allow('admin','inventory')){const p=E.prod(t.dataset.img),f=t.files[0];if(!/^image\//.test(f.type)){toast('Choose an image file');return}
-   shrink(f).then(u=>{const old=p.img;p.img=u;if(E.save()){E.log('Product image uploaded',p.name);toast('Image saved');render()}else{p.img=old;toast('Browser storage is full. Remove another image or use a smaller one.')}}).catch(()=>toast('That image could not be read'))}});
+  if(t.dataset.psel){const id=t.dataset.psel;POS.sel=id==='all'?(t.checked?POS.lines.map(l=>l.id):[]):t.checked?[...new Set([...POS.sel,id])]:POS.sel.filter(x=>x!==id);posDraw()}});
  root.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form,d=new FormData(e.target);if(!f)return;
   if(f==='staffLogin'){E.staffLogin(d.get('id'),d.get('pin'),d.get('grp'))?(T='',render()):toast('Wrong PIN, suspended account, or wrong account type')}
   if(f==='custLogin'){E.login(d.get('email'),d.get('pass'))?(T='',render()):toast('Email or password is wrong')}
@@ -258,6 +258,65 @@ function dash(){
   if(f==='split'&&allow('admin')){CFG.paystackKey=S.pk=d.get('pk').trim();CFG.distributorSubaccount=S.split=d.get('split').trim();E.log('Paystack config changed','key and distributor subaccount');E.save();toast('Saved')}
   if(f==='staffAdd'&&allow('admin')){const id='S'+Date.now(),code=d.get('code').trim().toUpperCase();S.staff.push({id,name:d.get('name'),role:d.get('role'),pin:d.get('pin'),active:true,code,sub:d.get('sub').trim()});if(code)S.promos.push({code,pct:5,staff:id,by:st().name});E.log('Staff created',d.get('name')+' ('+d.get('role')+')');E.save();render()}
   if(f==='addr'){const u=us();u.addresses.push(d.get('addr'));E.save();render()}});
+ // ---- Product publishing (Super Admin + Procurement): photos and details are committed to GitHub through /api/product-save
+ const CATS=['Perfumes','Oil Perfumes','Body Mists','Body Sprays'],FAMS=['Woody','Floral','Gourmand','Fresh','Oriental'],VIBES=['Unisex','Feminine','Masculine'];
+ const prep=file=>new Promise((ok,no)=>{const url=URL.createObjectURL(file),im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('That image could not be read. Use a JPG, PNG or WebP photo.'))};
+  im.onload=()=>{URL.revokeObjectURL(url);const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+   const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+   let u=c.toDataURL('image/webp',.86),t='image/webp';if(!u.startsWith('data:image/webp')){u=c.toDataURL('image/jpeg',.88);t='image/jpeg'}
+   ok({type:t,data:u.split(',')[1]})};im.src=url});
+ const pform=p=>{const adm=st().role==='admin',v=(k,d='')=>esc(p&&p[k]!=null?p[k]:d),nt=k=>esc(((p&&p.notes&&p.notes[k])||[]).join(', ')),
+  sel=(n,l,c)=>`<select name="${n}">${l.map(x=>`<option${x===c?' selected':''}>${x}</option>`).join('')}</select>`;
+  return `<h3>${p?'Edit '+esc(p.name):'Add a new product'}</h3>
+  <form data-form="prod" autocomplete="off"><input type="hidden" name="id" value="${p?p.id:''}">
+   <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><span class="thumb" id="pfPrev" style="width:96px;height:96px;flex:none">${p?art(p,96):''}</span>
+    <div><label class="f">Bottle photo (JPG, PNG or WebP)<input type="file" name="photo" id="pfFile" accept="image/jpeg,image/png,image/webp"></label>
+    <p class="mute small" style="margin:0">Resized automatically. A square photo on a plain background looks best.</p>
+    ${p&&p.img?'<label class="small"><input type="checkbox" name="rmimg"> Remove current photo</label>':''}</div></div>
+   <div class="two"><div>
+    <label class="f">Product name<input name="name" required maxlength="60" value="${v('name')}"></label>
+    <label class="f">Category${sel('cat',CATS,p&&p.cat)}</label>
+    <label class="f">Size<input name="size" required maxlength="20" placeholder="50ml" value="${v('size')}"></label>
+    <label class="f">Scent family${sel('family',FAMS,p&&p.family)}</label>
+    <label class="f">Vibe${sel('vibe',VIBES,p&&p.vibe)}</label>
+    <label class="f">Price (₦)<input name="price" type="number" min="0" step="1" required value="${p?p.price:''}" ${p&&!adm?'readonly title="Only the Super Admin can change prices"':''}></label>
+   </div><div>
+    <label class="f">Top notes (comma separated)<input name="top" value="${nt('top')}"></label>
+    <label class="f">Heart notes<input name="heart" value="${nt('heart')}"></label>
+    <label class="f">Base notes<input name="base" value="${nt('base')}"></label>
+    <label class="f">Longevity (1 to 10)<input name="longevity" type="number" min="1" max="10" required value="${v('longevity',7)}"></label>
+    <label class="f">Sillage (1 to 10)<input name="sillage" type="number" min="1" max="10" required value="${v('sillage',6)}"></label>
+    <label class="f">Badge (optional, e.g. Bestseller)<input name="tag" maxlength="20" value="${v('tag')}"></label>
+    <label class="f">Accent colour<input name="color" type="color" value="${v('color','#000066')}" style="height:44px;padding:3px;cursor:pointer"></label>
+   </div></div>
+   ${p?'<p class="mute small">Stock, batch and expiry are managed in the inventory table and batch log.</p>':`<div class="two"><div><label class="f">Opening stock<input name="stock" type="number" min="0" value="0"></label><label class="f">Low-stock alert at<input name="low" type="number" min="0" value="10"></label></div><div><label class="f">Batch number<input name="batch"></label><label class="f">Expiry (month)<input name="expiry" type="month"></label></div></div>`}
+   <label class="f">Your PIN (confirms it is you publishing)<input name="pin" type="password" required autocomplete="off" inputmode="numeric"></label>
+   <p id="pfMsg" class="small" role="status" aria-live="polite"></p>
+   <div class="row"><button class="btn" type="submit">${p?'Save and publish':'Publish product'}</button>${p&&adm?'<button type="button" class="btn ghost" data-pf="del">Delete product</button>':''}</div>
+  </form>`};
+ const publish=async(payload,f)=>{const s=st(),msg=$('#pfMsg',f),btns=$$('button',f);btns.forEach(b=>b.disabled=true);msg.className='small';msg.textContent='Publishing to GitHub…';
+  try{const r=await fetch('/api/product-save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,auth:{id:s.id,pin:new FormData(f).get('pin')}})});
+   let j={};try{j=await r.json()}catch(_){}
+   if(!r.ok||!j.ok)throw new Error(j.error||(r.status===404?'Publishing service not found. Deploy on Netlify with the product-save function (see SETUP).':'Could not publish (error '+r.status+').'));
+   return j}catch(err){msg.className='alert';msg.textContent=err.message||'Network problem. Check your connection and try again.';btns.forEach(b=>b.disabled=false);return null}};
+ dlg.addEventListener('change',e=>{if(e.target.id!=='pfFile')return;const f=e.target.files[0],pv=$('#pfPrev');if(!f||!pv)return;
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type)){toast('Choose a JPG, PNG or WebP photo');e.target.value='';return}
+  pv.innerHTML=`<img class="pimg" alt="Preview" style="width:100%;height:100%;object-fit:cover" src="${URL.createObjectURL(f)}">`});
+ dlg.addEventListener('click',async e=>{const b=e.target.closest('[data-pf="del"]');if(!b||!st()||st().role!=='admin')return;
+  const f=b.closest('form'),id=f.elements.id.value,p=E.prod(id);if(!p||!confirm('Delete '+p.name+' from the catalogue? This removes it and its photo from GitHub.'))return;
+  const j=await publish({action:'delete',product:{id}},f);if(!j)return;
+  E.mergeCatalog(j.products);E.log('Product deleted',p.name+' (published to GitHub)');dlg.close();toast('Product deleted. '+j.note);render()});
+ dlg.addEventListener('submit',async e=>{const f=e.target;if(f.dataset.form!=='prod')return;e.preventDefault();
+  const s=st();if(!s||!['admin','inventory'].includes(s.role)){toast('Your role cannot do this');return}
+  const d=new FormData(f),msg=$('#pfMsg',f),file=d.get('photo');let image=null;
+  try{if(file&&file.size)image=await prep(file)}catch(err){msg.className='alert';msg.textContent=err.message;return}
+  const product=Object.fromEntries(['id','name','cat','size','family','vibe','price','top','heart','base','longevity','sillage','tag','color','stock','low','batch','expiry'].filter(k=>d.has(k)).map(k=>[k,d.get(k)]));
+  if(!product.id)delete product.id;
+  const j=await publish({action:'save',product,image,removeImage:!!d.get('rmimg')},f);if(!j)return;
+  if(image&&j.product.img)PREVIEW[j.product.img]='data:'+image.type+';base64,'+image.data;
+  E.mergeCatalog(j.products);E.log(j.created?'Product added':'Product updated',j.product.name+(image?' with new photo':'')+' (published to GitHub)');
+  dlg.close();toast(j.note);render()});
  render()}
-if(page==='store')store();else if(page==='dash')dash();
+E.syncCatalog().finally(()=>{if(page==='store')store();else if(page==='dash')dash()});
 })();

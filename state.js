@@ -69,6 +69,24 @@ const E=window.EMV={cfg:CFG,STAGES,GROUPS,ROLE_GROUP,save,
   markPaid(id,ref){const o=S.orders.find(x=>x.id===id);if(!o||o.payStatus==='Paid')return;o.payStatus='Paid';o.ref=ref||'';if(o.status==='Pending Payment')o.status='Confirmed';o.trail.push({t:new Date().toISOString(),s:'Payment received'});
     const u=S.users.find(x=>x.id===o.customerId);if(u)u.points+=Math.floor(o.total/1000);this.log('Payment confirmed',o.id);save()},
   setStatus(id,status,extra={}){const o=S.orders.find(x=>x.id===id);if(!o)return;Object.assign(o,extra);if(status&&status!==o.status){o.status=status;o.trail.push({t:new Date().toISOString(),s:status})}this.log('Order updated',o.id+' → '+o.status+(o.waybill?' waybill '+o.waybill:'')+(o.rider?' rider '+o.rider:''));save()},
+  // Catalog sync: products.json in the GitHub repo is the source of truth for product details and photos.
+  // Stock, batch and expiry stay under local control after a product first appears (they change with every sale and production run).
+  mergeCatalog(remote){
+    const next=remote.map(rp=>{
+      const lp=S.products.find(p=>p.id===rp.id);
+      if(!lp)return{...rp};
+      const m={...rp,stock:lp.stock,low:lp.low,batch:lp.batch,expiry:lp.expiry};if(!rp.img)delete m.img;return m});
+    S.products=next;S.cart=S.cart.filter(l=>next.some(p=>p.id===l.id));save()},
+  async syncCatalog(){
+    try{
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);
+      const r=await fetch('/products.json',{cache:'no-store',signal:c.signal});clearTimeout(t);
+      if(!r.ok)return false;
+      const remote=await r.json();
+      if(!Array.isArray(remote)||!remote.length)return false;
+      E.mergeCatalog(remote);return true;
+    }catch(e){return false} // offline or file missing: keep whatever is already stored
+  },
   reset(){localStorage.removeItem(KEY);S=seed();save()}
 };
 })();

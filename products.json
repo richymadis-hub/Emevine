@@ -1,0 +1,294 @@
+[
+  {
+    "id": "P01",
+    "name": "Vine Royale",
+    "cat": "Perfumes",
+    "size": "100ml",
+    "family": "Woody",
+    "vibe": "Masculine",
+    "price": 38000,
+    "color": "#000066",
+    "notes": {
+      "top": [
+        "Bergamot",
+        "Black pepper"
+      ],
+      "heart": [
+        "Cedar",
+        "Violet leaf"
+      ],
+      "base": [
+        "Amber",
+        "Oakmoss"
+      ]
+    },
+    "longevity": 9,
+    "sillage": 8,
+    "batch": "EMV-B2611-01",
+    "expiry": "2029-10",
+    "stock": 42,
+    "low": 10,
+    "tag": "Bestseller"
+  },
+  {
+    "id": "P02",
+    "name": "Lagos Bloom",
+    "cat": "Perfumes",
+    "size": "50ml",
+    "family": "Floral",
+    "vibe": "Feminine",
+    "price": 26000,
+    "color": "#7A1F5C",
+    "notes": {
+      "top": [
+        "Pear",
+        "Pink pepper"
+      ],
+      "heart": [
+        "Jasmine",
+        "Tuberose"
+      ],
+      "base": [
+        "Musk",
+        "Sandalwood"
+      ]
+    },
+    "longevity": 8,
+    "sillage": 7,
+    "batch": "EMV-B2611-02",
+    "expiry": "2029-10",
+    "stock": 58,
+    "low": 10,
+    "tag": "Bestseller"
+  },
+  {
+    "id": "P03",
+    "name": "Emerald Dusk",
+    "cat": "Perfumes",
+    "size": "30ml",
+    "family": "Oriental",
+    "vibe": "Unisex",
+    "price": 16500,
+    "color": "#168A43",
+    "notes": {
+      "top": [
+        "Cardamom",
+        "Mandarin"
+      ],
+      "heart": [
+        "Rose",
+        "Saffron"
+      ],
+      "base": [
+        "Vanilla",
+        "Patchouli"
+      ]
+    },
+    "longevity": 8,
+    "sillage": 7,
+    "batch": "EMV-B2610-07",
+    "expiry": "2029-09",
+    "stock": 35,
+    "low": 10,
+    "tag": "Bestseller"
+  },
+  {
+    "id": "P04",
+    "name": "Oud Nectar Oil",
+    "cat": "Oil Perfumes",
+    "size": "15ml spray",
+    "family": "Oriental",
+    "vibe": "Unisex",
+    "price": 14000,
+    "color": "#8A4B08",
+    "notes": {
+      "top": [
+        "Saffron"
+      ],
+      "heart": [
+        "Oud",
+        "Rose"
+      ],
+      "base": [
+        "Amber",
+        "Musk"
+      ]
+    },
+    "longevity": 10,
+    "sillage": 6,
+    "batch": "EMV-O2611-01",
+    "expiry": "2029-11",
+    "stock": 27,
+    "low": 8,
+    "tag": "Bestseller"
+  },
+  {
+    "id": "P05",
+    "name": "Amber Silk Oil",
+    "cat": "Oil Perfumes",
+    "size": "10ml spray",
+    "family": "Gourmand",
+    "vibe": "Feminine",
+    "price": 9500,
+    "color": "#B7791F",
+    "notes": {
+      "top": [
+        "Caramel"
+      ],
+      "heart": [
+        "Orchid",
+        "Honey"
+      ],
+      "base": [
+        "Vanilla",
+        "Tonka"
+      ]
+    },
+    "longevity": 9,
+    "sillage": 5,
+    "batch": "EMV-O2611-02",
+    "expiry": "2029-11",
+    "stock": 50,
+    "low": 10
+  },
+  {
+    "id": "P06",
+    "name": "Navy Noir Oil",
+    "cat": "Oil Perfumes",
+    "size": "10ml spray",
+    "family": "Woody",
+    "vibe": "Masculine",
+    "price": 9000,
+    "color": "#1A1A8C",
+    "notes": {
+      "top": [
+        "Lavender"
+      ],
+      "heart": [
+        "Vetiver"
+      ],
+      "base": [
+        "Cedar",
+        "Leather"
+      ]
+    },
+    "longevity": 9,
+    "sillage": 5,
+    "batch": "EMV-O2610-03",
+    "expiry": "2029-09",
+    "stock": 6,
+    "low": 8
+  },
+  {
+    "id": "P07",
+    "name": "Grape Sorbet Mist",
+    "cat": "Body Mists",
+    "size": "250ml",
+    "family": "Fresh",
+    "vibe": "Feminine",
+    "price": 8500,
+    "color": "#5B3FA0",
+    "notes": {
+      "top": [
+        "Grape",
+        "Citrus"
+      ],
+      "heart": [
+        "Peony"
+      ],
+      "base": [
+        "White musk"
+      ]
+    },
+    "longevity": 4,
+    "sillage": 4,
+    "batch": "EMV-M2611-01",
+    "expiry": "2028-11",
+    "stock": 90,
+    "low": 20
+  },
+  {
+    "id": "P08",
+    "name": "Green Leaf Mist",
+    "cat": "Body Mists",
+    "size": "250ml",
+    "family": "Fresh",
+    "vibe": "Unisex",
+    "price": 8500,
+    "color": "#13A538",
+    "notes": {
+      "top": [
+        "Green tea",
+        "Lime"
+      ],
+      "heart": [
+        "Mint"
+      ],
+      "base": [
+        "Cedar"
+      ]
+    },
+    "longevity": 4,
+    "sillage": 4,
+    "batch": "EMV-M2611-02",
+    "expiry": "2028-11",
+    "stock": 75,
+    "low": 20
+  },
+  {
+    "id": "P09",
+    "name": "Midnight Vine Spray",
+    "cat": "Body Sprays",
+    "size": "200ml",
+    "family": "Woody",
+    "vibe": "Masculine",
+    "price": 7500,
+    "color": "#1E293B",
+    "notes": {
+      "top": [
+        "Grapefruit"
+      ],
+      "heart": [
+        "Juniper"
+      ],
+      "base": [
+        "Vetiver",
+        "Amber"
+      ]
+    },
+    "longevity": 5,
+    "sillage": 5,
+    "batch": "EMV-S2611-01",
+    "expiry": "2028-11",
+    "stock": 120,
+    "low": 25
+  },
+  {
+    "id": "P10",
+    "name": "Velvet Fig Spray",
+    "cat": "Body Sprays",
+    "size": "200ml",
+    "family": "Gourmand",
+    "vibe": "Unisex",
+    "price": 7500,
+    "color": "#6B2D5C",
+    "notes": {
+      "top": [
+        "Fig leaf"
+      ],
+      "heart": [
+        "Coconut milk"
+      ],
+      "base": [
+        "Vanilla",
+        "Sandalwood"
+      ]
+    },
+    "longevity": 5,
+    "sillage": 5,
+    "batch": "EMV-S2610-02",
+    "expiry": "2028-10",
+    "stock": 0,
+    "low": 25
+  }
+]
